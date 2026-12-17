@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarvarbek AI</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#080d19;color:white;
+display:flex;min-height:100vh;
+}
+.sidebar{
+width:250px;background:#101827;
+padding:25px 18px;
+border-right:1px solid #263247;
+}
+.logo{font-size:25px;color:#60a5fa;font-weight:bold;margin-bottom:35px}
+.menu button{
+width:100%;padding:14px;margin:6px 0;
+border:0;border-radius:10px;
+background:transparent;color:#dbeafe;
+text-align:left;font-size:15px;cursor:pointer;
+}
+.menu button:hover,.menu button.active{background:#1d3556}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{
+padding:22px 30px;border-bottom:1px solid #263247;
+font-size:20px;font-weight:bold;
+}
+.content{flex:1;padding:30px;overflow:auto}
+.welcome{text-align:center;margin:50px auto 30px}
+.welcome h1{font-size:38px;color:#60a5fa;margin-bottom:12px}
+.welcome p{color:#94a3b8}
+.cards{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+gap:15px;max-width:850px;margin:35px auto;
+}
+.card{
+background:#111d30;border:1px solid #263b59;
+border-radius:15px;padding:22px;cursor:pointer;
+}
+.card:hover{border-color:#60a5fa;transform:translateY(-3px)}
+.card h3{margin-bottom:10px;color:#60a5fa}
+.card p{color:#aebdd0;font-size:14px;line-height:1.6}
+.chat{
+max-width:850px;margin:30px auto;
+}
+.messages{
+min-height:180px;max-height:350px;overflow:auto;
+display:flex;flex-direction:column;gap:12px;
+}
+.msg{padding:14px 17px;border-radius:12px;line-height:1.6;max-width:90%}
+.user{background:#1d4ed8;align-self:flex-end}
+.ai{background:#18263a;align-self:flex-start}
+.input-area{
+display:flex;gap:10px;margin-top:20px;
+}
+input{
+flex:1;min-width:0;background:#111d30;
+border:1px solid #34445c;border-radius:12px;
+padding:16px;color:white;font-size:15px;outline:none;
+}
+.send{
+background:#2563eb;color:white;border:0;
+border-radius:12px;padding:0 22px;cursor:pointer;
+}
+.send:hover{background:#3b82f6}
+.note{text-align:center;color:#718096;font-size:12px;margin-top:15px}
+footer{text-align:center;padding:18px;color:#718096}
+@media(max-width:650px){
+body{flex-direction:column}
+.sidebar{width:100%;padding:14px}
+.logo{margin-bottom:12px}
+.menu{display:flex;flex-wrap:wrap;gap:5px}
+.menu button{width:auto;padding:10px}
+.content{padding:18px}
+.welcome h1{font-size:30px}
+.input-area{gap:6px}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+<div class="logo">✦ Sarvarbek AI</div>
+<div class="menu">
+<button class="active" onclick="showPage('chat',this)">💬 AI Chat</button>
+<button onclick="showPage('image',this)">🎨 AI Image</button>
+<button onclick="showPage('code',this)">💻 AI Code</button>
+<button onclick="showPage('history',this)">📚 Chat History</button>
+</div>
+</aside>
+
+<main class="main">
+<div class="topbar" id="title">AI Chat</div>
+
+<div class="content" id="content">
+<div class="welcome">
+<h1>Salom! 👋</h1>
+<p>Men Sarvarbek AI. Sizga qanday yordam bera olaman?</p>
+</div>
+
+<div class="cards">
+<div class="card" onclick="focusChat()">
+<h3>💬 AI Chat</h3>
+<p>Istalgan savolingizni yozing.</p>
+</div>
+<div class="card" onclick="showPage('image')">
+<h3>🎨 AI Image</h3>
+<p>Rasm yaratish bo‘limi.</p>
+</div>
+<div class="card" onclick="showPage('code')">
+<h3>💻 AI Code</h3>
+<p>Dasturlashda yordam olish.</p>
+</div>
+</div>
+
+<div class="chat">
+<div class="messages" id="messages">
+<div class="msg ai">Assalomu alaykum! Men Sarvarbek AI yordamchisiman. Savolingizni yozing.</div>
+</div>
+<div class="input-area">
+<input id="question" placeholder="Savolingizni yozing..." onkeydown="if(event.key==='Enter')sendMessage()">
+<button class="send" onclick="sendMessage()">Yuborish ➤</button>
+</div>
+<p class="note">Sarvarbek AI • Sun'iy intellekt platformasi</p>
+</div>
+</div>
+
+<footer>Created by Xolmuhammadov Sarvarbek © 2026</footer>
+</main>
+
+<script>
+function showPage(page,button){
+document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));
+if(button)button.classList.add('active');
+const content=document.getElementById('content');
+const title=document.getElementById('title');
+
+if(page==='chat'){
+title.innerText='AI Chat';
+content.innerHTML=
+<div class="welcome"><h1>AI Chat 💬</h1><p>Sun'iy intellekt bilan suhbatlashing.</p></div>
+<div class="chat">
+<div class="messages" id="messages"><div class="msg ai">Salom! Savolingizni yozing.</div></div>
+<div class="input-area"><input id="question" placeholder="Savolingiz..." onkeydown="if(event.key==='Enter')sendMessage()"><button class="send" onclick="sendMessage()">Yuborish ➤</button></div>
+<p class="note">Hozircha demo rejim. API keyin ulanadi.</p>
+</div>;
+}
+if(page==='image'){
+title.innerText='AI Image';
+content.innerHTML=
+<div class="welcome"><h1>AI Image 🎨</h1><p>Matn orqali rasm yaratish bo‘limi.</p></div>
+<div class="chat"><input id="imagePrompt" placeholder="Qanday rasm yaratmoqchisiz?"><p class="note">Haqiqiy rasm yaratish xizmati hali ulanmagan.</p></div>;
+}
+if(page==='code'){
+title.innerText='AI Code';
+content.innerHTML=
+<div class="welcome"><h1>AI Code 💻</h1><p>Dasturlash bo‘yicha yordamchi.</p></div>
+<div class="chat"><input id="codePrompt" placeholder="Qanday kod kerak?"><p class="note">AI API ulangach kod yozish imkoniyati ishga tushadi.</p></div>;
+}
+if(page==='history'){
+title.innerText='Chat History';
+content.innerHTML=
+<div class="welcome"><h1>📚 Chat History</h1><p>Hozircha saqlangan suhbatlar yo‘q.</p></div>;
+}
+}
+
+function focusChat(){
+document.getElementById('question').focus();
+}
+
+function sendMessage(){
+const input=document.getElementById('question');
+const messages=document.getElementById('messages');
+if(!input||!messages)return;
+const text=input.value.trim();
+if(!text)return;
+
+const user=document.createElement('div');
+user.className='msg user';
+user.textContent=text;
+messages.appendChild(user);
+
+const reply=document.createElement('div');
+reply.className='msg ai';
+reply.textContent='Bu demo versiya. Haqiqiy AI javoblarini olish uchun keyingi bosqichda maxfiy API ulashimiz kerak.';
+messages.appendChild(reply);
+
+input.value='';
+messages.scrollTop=messages.scrollHeight;
+}
+</script>
+
+</body>
+</html>
